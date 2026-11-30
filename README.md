@@ -7,3 +7,4 @@ axios  https://axios.rest/pages/getting-started/first-steps
 Tanstack query: https://tanstack.com/query/latest/docs/framework/react/quick-start
 
 
+https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr

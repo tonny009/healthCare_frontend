@@ -1,9 +1,21 @@
-import React from 'react'
+import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
+import { getDoctors } from "./_actions";
+import DoctorsList from "@/src/components/modules/Consulsation/DoctorsList";
 
-function ConsultationPage() {
-  return (
-    <div>ConsultationPage</div>
-  )
+const ConsultationPage = async () => {
+  const queryClient = new QueryClient();
+
+  await queryClient.query({
+    queryKey: ["doctors"],
+    queryFn: getDoctors,
+  }).catch(() => undefined);
+ return (
+   // Neat! Serialization is now as easy as passing props.
+   // HydrationBoundary is a Client Component, so hydration will happen there.
+   <HydrationBoundary state={dehydrate(queryClient)}>
+      <DoctorsList />
+   </HydrationBoundary>
+ );
 }
 
 export default ConsultationPage
